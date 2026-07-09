@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section-head">
+    <p class="eyebrow">Project report</p>
+    <h1>Cardiovascular Risk Prediction System</h1>
+</section>
+
+<section class="report">
+    <h2>Abstract</h2>
+    <p>
+        This portfolio project demonstrates a production-ready machine learning healthcare system. The platform
+        trains a Random Forest classifier pipeline on a cleaned subset of the <strong>Kaggle Cardiovascular Disease Dataset (70,000 records)</strong>. 
+        It integrates data cleaning, preprocessing, pipeline training, SQLite storage, and a premium analytics dashboard 
+        into a responsive Flask application.
+    </p>
+
+    <h2>Problem Statement</h2>
+    <p>
+        Cardiovascular diseases are a leading cause of mortality globally. Early screening and identification of risk 
+        factors can save lives by prompting preventative care. Clinicians require robust, explainable predictive models 
+        that run in real-time, utilizing standard clinical inputs such as blood pressure, cholesterol, glucose, and lifestyle indices.
+    </p>
+
+    <h2>Data Pipeline & Methodology</h2>
+    <ol>
+        <li>
+            <strong>Data Source:</strong> The model is trained on patient records from the Kaggle Cardiovascular Disease Dataset.
+        </li>
+        <li>
+            <strong>Data Cleaning:</strong> Blood pressure anomalies (systolic outside [80, 220] mmHg, diastolic outside [45, 120] mmHg) and 
+            BMI outliers (outside [14, 60]) are filtered out to maintain clinical realism.
+        </li>
+        <li>
+            <strong>Feature Engineering:</strong> Patient age is converted from days to years; Body Mass Index (BMI) is calculated 
+            dynamically using the formula:
+            <br>
+            \[\text{BMI} = \frac{\text{Weight (kg)}}{\left(\frac{\text{Height (cm)}}{100}\right)^2}\]
+        </li>
+        <li>
+            <strong>Risk Scoring Matrix:</strong> We assign ground truth risk tiers (Low, Medium, High) using a clinical rule-based scoring 
+            algorithm. Points are accumulated for cardiovascular history, hypertension, hyperglycemia, hypercholesterolemia, advanced age, smoking, alcohol use, and physical inactivity.
+        </li>
+        <li>
+            <strong>ML Architecture:</strong> An <code>sklearn.pipeline.Pipeline</code> is built containing:
+            <ul>
+                <li><code>StandardScaler</code> for numerical scaling (Age, Height, Weight, BMI, Systolic BP, Diastolic BP).</li>
+                <li><code>OneHotEncoder</code> for categorical encoding (Gender, Cholesterol, Glucose, Smoking, Alcohol, Activity).</li>
+                <li><code>RandomForestClassifier</code> tuned with balanced class weights.</li>
+            </ul>
+        </li>
+        <li>
+            <strong>Inference & Database:</strong> Flask parses patient entries, executes real-time prediction, and stores transaction records in SQLite.
+        </li>
+    </ol>
+
+    <h2>Model Performance</h2>
+    <p>
+        During training, the Random Forest classifier achieved a test set accuracy of <strong>~73%</strong>. This indicates high predictability given standard non-invasive clinical attributes. The full confusion matrix and class statistics are available on the <a href="{{ url_for('analytics') }}">Analytics Dashboard</a>.
+    </p>
+
+    <h2>Clinical Limitations & Ethical Guidelines</h2>
+    <p>
+        This model is intended solely for educational portfolio purposes. It has not undergone clinical validation or trials and must not be used as a medical diagnostics tool. Deployment in clinical settings requires strict compliance with healthcare regulations (e.g., HIPAA, GDPR), bias checking, explainability constraints (e.g., SHAP analysis), and formal clinical oversight.
+    </p>
+
+    <h2>Future Scope</h2>
+    <p>
+        Future enhancements include integrating explaining AI algorithms (SHAP/LIME) to provide feature importances per patient prediction, establishing user authentication for healthcare staff, migrating to PostgreSQL for production environments, and implementing a clinician-approval review queue.
+    </p>
+</section>
+{% endblock %}

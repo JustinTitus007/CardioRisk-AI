@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section-head">
+    <p class="eyebrow">Real-time prediction</p>
+    <h1>Cardiovascular Risk Form</h1>
+</section>
+
+{% if result %}
+<section class="result result-{{ result.risk|lower }}">
+    <span>Prediction for {{ result.patient }}</span>
+    <strong>{{ result.risk }} Risk</strong>
+    <p>Model confidence: {{ result.confidence }}%</p>
+</section>
+{% endif %}
+
+<form class="form-panel" method="post">
+    <label>
+        Patient Name
+        <input name="patient_name" type="text" placeholder="Example: Asha Sharma">
+    </label>
+
+    <div class="form-grid">
+        <label>
+            Age (Years)
+            <input name="age" type="number" min="18" max="100" value="45" required>
+        </label>
+        <label>
+            Gender
+            <select name="gender" required>
+                <option value="Female">Female</option>
+                <option value="Male">Male</option>
+            </select>
+        </label>
+        <label>
+            Height (cm)
+            <input id="height" name="height" type="number" step="0.1" min="100" max="250" value="165" required>
+        </label>
+        <label>
+            Weight (kg)
+            <input id="weight" name="weight" type="number" step="0.1" min="30" max="250" value="70" required>
+        </label>
+        <div class="bmi-preview-box">
+            <span class="preview-label">Calculated BMI</span>
+            <div class="bmi-display">
+                <span id="bmi-val" class="bmi-value">--</span>
+                <span id="bmi-label" class="bmi-badge">Unknown</span>
+            </div>
+        </div>
+        <label>
+            Systolic BP (mmHg)
+            <input name="ap_hi" type="number" min="80" max="220" value="120" required>
+        </label>
+        <label>
+            Diastolic BP (mmHg)
+            <input name="ap_lo" type="number" min="45" max="120" value="80" required>
+        </label>
+        <label>
+            Cholesterol
+            <select name="cholesterol" required>
+                <option value="Normal">Normal (&lt;200 mg/dL)</option>
+                <option value="Above Normal">Above Normal (200-239 mg/dL)</option>
+                <option value="Well Above Normal">Well Above Normal (&ge;240 mg/dL)</option>
+            </select>
+        </label>
+        <label>
+            Glucose Level
+            <select name="glucose" required>
+                <option value="Normal">Normal (&lt;100 mg/dL)</option>
+                <option value="Above Normal">Above Normal (100-125 mg/dL)</option>
+                <option value="Well Above Normal">Well Above Normal (&ge;126 mg/dL)</option>
+            </select>
+        </label>
+        <label>
+            Smoking Status
+            <select name="smoking" required>
+                <option value="No">No</option>
+                <option value="Yes">Yes</option>
+            </select>
+        </label>
+        <label>
+            Alcohol Consumption
+            <select name="alcohol" required>
+                <option value="No">No</option>
+                <option value="Yes">Yes</option>
+            </select>
+        </label>
+        <label>
+            Physical Activity
+            <select name="physical_activity" required>
+                <option value="Yes">Active (Regularly)</option>
+                <option value="No">Inactive</option>
+            </select>
+        </label>
+    </div>
+
+    <button class="button primary" type="submit">Predict Risk</button>
+</form>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const heightInput = document.getElementById("height");
+        const weightInput = document.getElementById("weight");
+        const bmiVal = document.getElementById("bmi-val");
+        const bmiLabel = document.getElementById("bmi-label");
+
+        function updateBMI() {
+            const h = parseFloat(heightInput.value);
+            const w = parseFloat(weightInput.value);
+            if (h > 0 && w > 0) {
+                const bmi = (w / ((h / 100) ** 2)).toFixed(1);
+                bmiVal.textContent = bmi;
+                
+                let category = "Normal";
+                let colorClass = "normal";
+                if (bmi < 18.5) {
+                    category = "Underweight";
+                    colorClass = "underweight";
+                } else if (bmi >= 30) {
+                    category = "Obese";
+                    colorClass = "obese";
+                } else if (bmi >= 25) {
+                    category = "Overweight";
+                    colorClass = "overweight";
+                }
+                bmiLabel.textContent = category;
+                bmiLabel.className = "bmi-badge " + colorClass;
+            } else {
+                bmiVal.textContent = "--";
+                bmiLabel.textContent = "Unknown";
+                bmiLabel.className = "bmi-badge";
+            }
+        }
+
+        heightInput.addEventListener("input", updateBMI);
+        weightInput.addEventListener("input", updateBMI);
+        updateBMI();
+    });
+</script>
+{% endblock %}

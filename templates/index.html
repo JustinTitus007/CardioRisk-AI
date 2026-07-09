@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <div>
+        <p class="eyebrow">AI + Flask + SQL + Cardiovascular Analytics</p>
+        <h1>Cardiovascular Risk AI</h1>
+        <p class="hero-copy">
+            A professional machine learning platform that predicts patient cardiovascular risk from clinical health indicators,
+            stores transaction histories, and summarizes trends through a clinical analytics dashboard.
+        </p>
+        <div class="actions">
+            <a class="button primary" href="{{ url_for('predict') }}">Make Prediction</a>
+            <a class="button secondary" href="{{ url_for('analytics') }}">View Analytics</a>
+        </div>
+    </div>
+    <div class="status-panel">
+        <span class="status-label">Model Status</span>
+        {% if metrics %}
+            <strong>Trained</strong>
+            <p>Accuracy: {{ "%.2f"|format(metrics.accuracy * 100) }}%</p>
+            <p>Training rows: {{ metrics.training_rows }}</p>
+        {% else %}
+            <strong>Not trained</strong>
+            <p>Run dataset generation and training commands from the README.</p>
+        {% endif %}
+    </div>
+</section>
+
+<section class="grid three">
+    <article class="card">
+        <h2>Prediction</h2>
+        <p>Accepts patient health indicators and estimates Low, Medium, or High risk.</p>
+    </article>
+    <article class="card">
+        <h2>Data Management</h2>
+        <p>Uses SQLite to persist prediction history, confidence, and patient inputs.</p>
+    </article>
+    <article class="card">
+        <h2>Analytics</h2>
+        <p>Displays model metrics, risk distribution, and recent prediction records.</p>
+    </article>
+</section>
+{% endblock %}
+

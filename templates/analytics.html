@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section-head">
+    <p class="eyebrow">Analytics dashboard</p>
+    <h1>Model and Prediction Insights</h1>
+</section>
+
+<section class="grid four">
+    <article class="metric">
+        <span>Accuracy</span>
+        <strong>{% if metrics %}{{ "%.2f"|format(metrics.accuracy * 100) }}%{% else %}N/A{% endif %}</strong>
+    </article>
+    <article class="metric low">
+        <span>Low Risk</span>
+        <strong>{{ counts.Low }}</strong>
+    </article>
+    <article class="metric medium">
+        <span>Medium Risk</span>
+        <strong>{{ counts.Medium }}</strong>
+    </article>
+    <article class="metric high">
+        <span>High Risk</span>
+        <strong>{{ counts.High }}</strong>
+    </article>
+</section>
+
+<section class="table-section">
+    <h2>Recent Predictions</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Time</th>
+                    <th>Patient</th>
+                    <th>Age</th>
+                    <th>Risk</th>
+                    <th>Confidence</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in recent_predictions %}
+                <tr>
+                    <td>{{ row.created_at }}</td>
+                    <td>{{ row.patient_name }}</td>
+                    <td>{{ row.age }}</td>
+                    <td><span class="pill {{ row.predicted_risk|lower }}">{{ row.predicted_risk }}</span></td>
+                    <td>{{ row.confidence }}%</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5">No predictions saved yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+{% if metrics %}
+<section class="table-section">
+    <h2>Confusion Matrix</h2>
+    <div class="matrix">
+        <span></span>
+        {% for label in metrics.labels %}<strong>Pred {{ label }}</strong>{% endfor %}
+        {% for row in metrics.confusion_matrix %}
+            <strong>Actual {{ metrics.labels[loop.index0] }}</strong>
+            {% for value in row %}<span>{{ value }}</span>{% endfor %}
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endblock %}
+
