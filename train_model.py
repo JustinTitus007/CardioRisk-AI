@@ -7,10 +7,10 @@ from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-from paths import resolve_writable_dir
+from paths import BASE_DIR, resolve_writable_dir
 
 DATA_PATH = resolve_writable_dir("data") / "healthcare_risk_data.csv"
-MODEL_DIR = resolve_writable_dir("models")
+MODEL_DIR = BASE_DIR / "models"
 MODEL_PATH = MODEL_DIR / "risk_model.joblib"
 METRICS_PATH = MODEL_DIR / "metrics.joblib"
 

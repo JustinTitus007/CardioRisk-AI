@@ -3,9 +3,9 @@ import pandas as pd
 from flask import Flask, flash, redirect, render_template, request, url_for
 
 from database import fetch_recent_predictions, initialize_database, risk_counts, save_prediction
-from paths import resolve_writable_dir
+from paths import BASE_DIR, resolve_writable_dir
 
-MODEL_DIR = resolve_writable_dir("models")
+MODEL_DIR = BASE_DIR / "models"
 MODEL_PATH = MODEL_DIR / "risk_model.joblib"
 METRICS_PATH = MODEL_DIR / "metrics.joblib"
 
